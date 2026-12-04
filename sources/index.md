@@ -55,6 +55,21 @@ $ 7z a -bd -r backup.7z docs/ | grep Compressing | \
 100%|███████████████████████████████▉| 8014/8014 [01:37<00:00, 82.29files/s]
 ```
 
+## Close a progress bar automatically
+
+Use `tqdm` as a context manager when a loop may end early. The `with` statement closes the progress bar when you leave the block, including after a `break` or an exception.
+
+```python
+from tqdm import tqdm
+
+with tqdm(range(10)) as progress:
+    for i in progress:
+        if i == 2:
+            break
+```
+
+You can also use `with tqdm(total=...) as progress:` for manual progress updates, calling `progress.update(n)` as work completes.
+
 Overhead is low -- about 60ns per iteration (80ns with `tqdm_gui`), and
 is unit tested against performance regression. By comparison, the
 well-established
