@@ -15,7 +15,7 @@ renderer:
   type: mkdocs
   markdown:
     source_linker:
-      type: github
+      type: pydoc_markdown_tqdm.TqdmSourceLinker
       repo: tqdm/tqdm
       root: ..
     source_position: before signature
