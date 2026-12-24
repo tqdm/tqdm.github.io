@@ -2,8 +2,8 @@ import re
 from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
-from subprocess import check_output
 
+from nr.util.git import Git
 from pydoc_markdown.contrib.processors.pydocmd import PydocmdProcessor
 from pydoc_markdown.interfaces import SourceLinker
 
@@ -18,7 +18,7 @@ class TqdmSourceLinker(SourceLinker):
     def init(self, context):
         # The docs checkout has its own HEAD. The library lives one directory up.
         self.source_dir = (Path(context.directory) / self.root).resolve()
-        self.sha = check_output(["git", "rev-parse", "HEAD"], cwd=self.source_dir, text=True).strip()
+        self.sha = Git(str(self.source_dir)).rev_parse("HEAD")
 
     def get_source_url(self, obj):
         if not obj.location or not obj.location.filename:
